@@ -1,0 +1,4 @@
+queue/state*/
+analysis/*.csv
+analysis/*.parquet
+analysis/pred_textonly/

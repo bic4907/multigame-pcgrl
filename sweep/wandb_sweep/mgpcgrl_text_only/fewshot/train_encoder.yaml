@@ -1,0 +1,38 @@
+# Text-only baseline encoder (mgpcgrl_dw0/fewshot/train_encoder.yaml 기반)
+# 기존 ReWARD(-L_dir) 대비 변경점: contrastive_weight=0.0 → L_total = L_cls + L_reg (= L_dec)
+#   - text projection + reward decoder 는 L_dec 로만 학습, level encoder 는 gradient 를 받지 않음
+#   - exp_name=textonly → ckpt: clipdec-game-all_unseen-{g}_ur-0.03_exp-textonly_0
+program: train_clip_decoder.py
+project: aaai27_encoder_mgpcgrl_text_only
+method: grid
+metric:
+  goal: minimize
+  name: val/loss
+parameters:
+  game:
+    value: 'all'
+  overwrite:
+    value: false
+  wandb_project:
+    value: 'aaai27_encoder_mgpcgrl_text_only'
+  saves_dir:
+    value: '/mnt/nas/mgpcgrl/mgpcgrl_fewshot_text_only'
+  exp_name:
+    value: 'textonly'
+  unseen_ratio:
+    value: 0.03
+  contrastive_weight:
+    value: 0.0
+  delta_weight:
+    value: 0.0
+  unseen_games:
+    values:
+      - 'pk'
+      - 'dg'
+      - 'zd'
+      - 'dm'
+      - 'sk'
+command:
+  - ${interpreter}
+  - ${program}
+  - ${args_no_hyphens}
